@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archivos Digitales</title>
+
+    <link rel="stylesheet" href="CSS/estilo.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <section id="login" class="login-container">
+        <div class="login-box">
+
+            <h1>Archivos Digitales</h1>
+            <p>Ingresa a tu cuenta</p>
+
+            <form id="loginForm">
+
+                <input type="email" id="email"
+                    placeholder="Correo electrónico" required>
+
+                <input type="password" id="password"
+                    placeholder="Contraseña" required>
+
+                <button type="submit">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <p id="loginMessage"></p>
+
+            <hr>
+
+            <button type="button" id="showRegister">
+                Registrar usuario
+            </button>
+
+            <form id="registerForm" hidden>
+
+                <h3>Crear cuenta</h3>
+
+                <input type="text" id="fullName"
+                    placeholder="Nombre completo" required>
+
+                <input type="email" id="registerEmail"
+                    placeholder="Correo electrónico" required>
+
+                <input type="password" id="registerPassword"
+                    placeholder="Crear contraseña" required>
+
+                <button type="submit">
+                    Crear cuenta
+                </button>
+
+                <button type="button" id="cancelRegister">
+                    Cancelar
+                </button>
+
+            </form>
+
+            <p id="registerMessage"></p>
+
+        </div>
+    </section>
+
+    <div id="app" class="app-container" hidden>
+
+        <header class="header">
+
+            <div>
+                <h1>Archivos Digitales</h1>
+                <p> Alexis Cantor Perez</p>
+            </div>
+
+            <div>
+                <span id="studentName">Mi cuenta</span>
+                <button id="logoutBtn">Cerrar sesión</button>
+            </div>
+
+        </header>
+
+        <div class="layout">
+
+            <aside class="sidebar">
+
+                <h3>Menú principal</h3>
+
+                <button class="folder-btn active"
+                    data-category="Todos">
+                    Todos los documentos
+                </button>
+
+                <button class="folder-btn"
+                    data-category="Documentos Privados">
+                    Documentos Privados
+                </button>
+
+                <button class="folder-btn"
+                    data-category="Cursos de Actualización">
+                    Cursos de Actualización
+                </button>
+
+                <button class="folder-btn"
+                    data-category="Documentos Académicos">
+                    Documentos Académicos
+                </button>
+
+                <button class="folder-btn"
+                    data-category="Documentos Familiares">
+                    Documentos Familiares
+                </button>
+
+            </aside>
+
+            <main class="main-content">
+
+                <h2>Mis documentos</h2>
+
+                <p id="currentCategory">
+                    Todos los documentos
+                </p>
+
+                <input type="search" id="searchInput"
+                    placeholder="Buscar archivo...">
+
+                <section class="upload-box">
+
+                    <h3>Subir nuevo documento</h3>
+
+                    <form id="uploadForm">
+
+                        <input type="text" id="fileName"
+                            placeholder="Nombre del documento"
+                            required>
+
+                        <select id="category" required>
+
+                            <option value="">
+                                Selecciona una carpeta
+                            </option>
+
+                            <option>Documentos Privados</option>
+                            <option>Cursos de Actualización</option>
+                            <option>Documentos Académicos</option>
+                            <option>Documentos Familiares</option>
+
+                        </select>
+
+                        <input type="file" id="fileInput" required>
+
+                        <button type="submit">
+                            Guardar documento
+                        </button>
+
+                    </form>
+
+                    <p id="uploadMessage"></p>
+
+                </section>
+
+                <section class="documents-section">
+
+                    <h3>Archivos guardados</h3>
+
+                    <div id="documentsList">
+                        No hay documentos registrados.
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
